@@ -10,6 +10,14 @@ This extension will automatically convert single or double quotes to backticks w
 
 Just start typing a regular string, the extension will transform it into a template literal as soon as it detects placeholders (`${}`).
 
+In JSX and TSX, a quoted attribute such as `className="item"` gets the braces required for a JavaScript expression when you add a placeholder:
+
+```jsx
+<div className={`item ${className}`} />
+```
+
+Attributes already inside an expression keep their existing braces.
+
 ![alt text](images/demo.gif "Automatic replace")
 
 > ⚠️ Breaking Change: Since version 1.2.0, the `revertEnabled` setting has been renamed to `enableRevert`. Additionally, its default value has been changed from `true` to `false`. Please ensure to update your configuration accordingly.
@@ -38,6 +46,8 @@ This project is licensed under the MIT License.
 ## Contributing
 
 Contributions to the _JavaScript Auto Backticks_ extension are welcome! If you encounter any issues or have suggestions for improvements, please feel free to submit a pull request or create an issue in the project repository on GitHub.
+
+Run `npm ci` and select **Extension Tests** in VS Code's Run and Debug view to test quote conversion and cursor placement.
 
 ---
 
